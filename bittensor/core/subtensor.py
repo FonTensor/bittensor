@@ -756,9 +756,13 @@ class Subtensor(SubtensorMixin):
 
         """
         block_hash = self.determine_block_hash(block)
-        result = self.substrate.runtime_call(runtime_api, method, params, block_hash)
 
-        return result.value
+        return self.substrate.runtime_call(
+            api=runtime_api,
+            method=method,
+            params=params,
+            block_hash=block_hash,
+        ).value
 
     def query_subtensor(
         self,

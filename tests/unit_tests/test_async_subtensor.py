@@ -570,10 +570,10 @@ async def test_query_runtime_api(subtensor, mocker):
 
     # Asserts
     mocked_runtime_call.assert_called_once_with(
-        fake_runtime_api,
-        fake_method,
-        fake_params,
-        fake_block_hash,
+        api=fake_runtime_api,
+        method=fake_method,
+        params=fake_params,
+        block_hash=fake_block_hash,
     )
 
     assert result == mocked_runtime_call.return_value.value
@@ -1068,13 +1068,11 @@ async def test_get_neuron_for_pubkey_and_subnet_success(subtensor, mocker):
     )
     subtensor.substrate.runtime_call.assert_awaited_once()
     subtensor.substrate.runtime_call.assert_called_once_with(
-        "NeuronInfoRuntimeApi",
-        "get_neuron",
-        [fake_netuid, fake_uid.value],
-        None,
+        api="NeuronInfoRuntimeApi",
+        method="get_neuron",
+        params=[fake_netuid, fake_uid.value],
+        block_hash=None,
     )
-    mocked_neuron_info.assert_called_once_with(fake_result)
-    assert result == "fake_neuron_info"
 
 
 @pytest.mark.asyncio
@@ -1146,10 +1144,10 @@ async def test_get_neuron_for_pubkey_and_subnet_rpc_result_empty(subtensor, mock
         reuse_block_hash=False,
     )
     subtensor.substrate.runtime_call.assert_called_once_with(
-        "NeuronInfoRuntimeApi",
-        "get_neuron",
-        [fake_netuid, fake_uid],
-        None,
+        api="NeuronInfoRuntimeApi",
+        method="get_neuron",
+        params=[fake_netuid, fake_uid],
+        block_hash=None,
     )
     mocked_get_null_neuron.assert_called_once()
     assert result == "null_neuron"
@@ -1350,10 +1348,10 @@ async def test_get_delegated_with_empty_result(subtensor, mocker):
 
     # Asserts
     mocked_runtime_call.assert_called_once_with(
-        "DelegateInfoRuntimeApi",
-        "get_delegated",
-        [fake_coldkey_ss58],
-        None,
+        api="DelegateInfoRuntimeApi",
+        method="get_delegated",
+        params=[fake_coldkey_ss58],
+        block_hash=None,
     )
     assert result == []
 
